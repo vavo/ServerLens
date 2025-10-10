@@ -61,3 +61,13 @@ These are pre-integrated and configured to “just work” — no YAML jungle or
 git clone https://github.com/vavo/ServerLens.git
 cd ServerLens
 docker-compose up -d
+
+## Other Installation Options
+
+- [install.sh](install-serverlens.sh) — for manual installs on local or remote Linux VMs
+  Replace yourdomain.com with your real domain in both certbot and MOTD lines.
+
+
+- [cloud-init](serverlens-cloud-init.yaml) — paste this into the user-data section of any cloud VM (e.g. Vultr, DigitalOcean, etc)
+  Use this in Vultr’s “Cloud-Init” section at deployment time. Replace yourdomain.com.
+  
