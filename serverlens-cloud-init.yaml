@@ -1,0 +1,20 @@
+#cloud-config
+
+# ServerLens cloud-init provisioner
+# Installs Docker, runs observability stack, configures TLS proxy
+# Designed for use in Vultr, DigitalOcean, or other cloud VMs
+# https://github.com/vavo/ServerLens
+
+runcmd:
+  - [ bash, -c, "apt-get update && apt-get install -y docker.io docker-compose curl nginx certbot python3-certbot-nginx" ]
+  - [ bash, -c, "systemctl enable docker && systemctl start docker" ]
+  - [ bash, -c, "mkdir -p /opt/serverlens && cd /opt/serverlens && curl -sO https://raw.githubusercontent.com/vavo/ServerLens/main/docker-compose.yml" ]
+  - [ bash, -c, "cd /opt/serverlens && docker-compose up -d" ]
+  - [ bash, -c, "mkdir -p /opt/serverlens/dashboards && cd /opt/serverlens/dashboards && curl -sO https://raw.githubusercontent.com/vavo/ServerLens/main/dashboards/system.json" ]
+  - [ bash, -c, "docker cp /opt/serverlens/dashboards/system.json $(docker ps -qf \"name=grafana\"):/var/lib/grafana/dashboards/system.json" ]
+  - [ bash, -c, "mkdir -p /etc/nginx/sites-available" ]
+  - [ bash, -c, "curl -so /etc/nginx/sites-available/serverlens https://raw.githubusercontent.com/vavo/ServerLens/main/nginx/serverlens" ]
+  - [ bash, -c, "ln -s /etc/nginx/sites-available/serverlens /etc/nginx/sites-enabled/" ]
+  - [ bash, -c, "systemctl restart nginx" ]
+  - [ bash, -c, "certbot --nginx -d yourdomain.com --non-interactive --agree-tos -m admin@yourdomain.com" ]
+  - [ bash, -c, "echo 'ServerLens dashboard available at https://yourdomain.com (admin/admin)' > /etc/motd" ]
