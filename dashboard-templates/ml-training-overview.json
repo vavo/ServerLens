@@ -1,0 +1,27 @@
+{
+  "title": "ML Training Overview",
+  "refresh": "10s",
+  "schemaVersion": 36,
+  "panels": [
+    {
+      "title": "Training Step Duration (ms)",
+      "type": "timeseries",
+      "targets": [{ "expr": "avg(training_step_duration_ms)" }]
+    },
+    {
+      "title": "Loss Value",
+      "type": "timeseries",
+      "targets": [{ "expr": "avg_over_time(training_loss_value[5m])" }]
+    },
+    {
+      "title": "GPU Memory Usage (MB)",
+      "type": "timeseries",
+      "targets": [{ "expr": "nvidia_smi_memory_used_bytes / 1024 / 1024" }]
+    },
+    {
+      "title": "Current Epoch",
+      "type": "stat",
+      "targets": [{ "expr": "max(training_current_epoch)" }]
+    }
+  ]
+}
