@@ -1,0 +1,27 @@
+{
+  "title": "Cluster Worker Pool Monitor",
+  "refresh": "15s",
+  "schemaVersion": 36,
+  "panels": [
+    {
+      "title": "Active Worker Nodes",
+      "type": "stat",
+      "targets": [{ "expr": "count(worker_node_up)" }]
+    },
+    {
+      "title": "Job Completion Rate",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(worker_jobs_completed_total[1m])" }]
+    },
+    {
+      "title": "Redis Queue Length",
+      "type": "timeseries",
+      "targets": [{ "expr": "redis_queue_length" }]
+    },
+    {
+      "title": "Per-Node CPU Usage (%)",
+      "type": "timeseries",
+      "targets": [{ "expr": "avg by (instance)(rate(node_cpu_seconds_total{mode!=\"idle\"}[5m])) * 100" }]
+    }
+  ]
+}
