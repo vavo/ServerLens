@@ -1,28 +1,46 @@
 {
   "dashboard": {
-    "title": "\ud83d\udda5\ufe0f ServerLens CPU Super Dashboard",
+    "title": "ServerLens CPU Super Dashboard",
     "schemaVersion": 36,
     "version": 1,
-    "refresh": "15s",
+    "refresh": "30s",
+    "time": { "from": "now-6h", "to": "now" },
+    "timezone": "browser",
     "panels": [
       {
-        "type": "dashlist",
-        "title": "CPU Dashboards",
         "id": 1,
-        "gridPos": {
-          "h": 6,
-          "w": 24,
-          "x": 0,
-          "y": 0
-        },
-        "mode": "search",
-        "dashboardFilter": "system|network|disk|log|service",
-        "tags": [
-          "cpu",
-          "system",
-          "infra",
-          "logs"
-        ]
+        "type": "graph",
+        "title": "CPU Usage (%)",
+        "gridPos": { "x": 0, "y": 0, "w": 12, "h": 6 },
+        "targets": [{ "expr": "100 - (avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)", "format": "time_series" }]
+      },
+      {
+        "id": 2,
+        "type": "graph",
+        "title": "Memory Usage",
+        "gridPos": { "x": 12, "y": 0, "w": 12, "h": 6 },
+        "targets": [{ "expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes", "format": "time_series" }]
+      },
+      {
+        "id": 3,
+        "type": "graph",
+        "title": "Disk IOPS",
+        "gridPos": { "x": 0, "y": 6, "w": 12, "h": 6 },
+        "targets": [{ "expr": "rate(node_disk_reads_completed_total[1m])", "format": "time_series" }]
+      },
+      {
+        "id": 4,
+        "type": "stat",
+        "title": "Service Uptime (Days)",
+        "gridPos": { "x": 12, "y": 6, "w": 12, "h": 6 },
+        "targets": [{ "expr": "time() - node_boot_time_seconds", "format": "time_series" }]
+      },
+      {
+        "id": 5,
+        "type": "table",
+        "title": "Log Volume by Source",
+        "gridPos": { "x": 0, "y": 12, "w": 24, "h": 7 },
+        "targets": [{ "expr": "sum(rate(promtail_entries_total[5m])) by (job)", "format": "table" }]
       }
     ]
   },
