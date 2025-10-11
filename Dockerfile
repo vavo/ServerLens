@@ -17,6 +17,9 @@ RUN apt-get update && apt-get install -y \
     musl \
     && apt-get clean
 
+# Clone ServerLens repo
+RUN git clone https://github.com/vavo/ServerLens.git /opt/serverlens
+
 # Install Docker and Docker Compose
 RUN apt-get install -y \
     docker.io \
