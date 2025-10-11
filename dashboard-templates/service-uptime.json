@@ -1,0 +1,43 @@
+{
+  "dashboard": {
+    "title": "Service Uptime",
+    "refresh": "10s",
+    "schemaVersion": 36,
+    "version": 1,
+    "panels": [
+      {
+        "id": 1,
+        "title": "Node Uptime (s)",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "node_time_seconds - node_boot_time_seconds", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+      },
+      {
+        "id": 2,
+        "title": "Docker Container Uptime",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "time() - container_start_time_seconds", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 }
+      },
+      {
+        "id": 3,
+        "title": "Failed Services (systemd)",
+        "type": "timeseries",
+        "datasource": { "type": "loki", "uid": "loki" },
+        "targets": [{ "expr": "count_over_time({unit_state=\"failed\"}[5m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 }
+      },
+      {
+        "id": 4,
+        "title": "Running Services",
+        "type": "timeseries",
+        "datasource": { "type": "loki", "uid": "loki" },
+        "targets": [{ "expr": "count_over_time({unit_state=\"active\"}[5m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 }
+      }
+    ]
+  },
+  "overwrite": true
+}
