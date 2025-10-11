@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y \
     software-properties-common \
     ca-certificates \
     unzip \
+    git \
     libfontconfig1 \
     musl \
     && apt-get clean
