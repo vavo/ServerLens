@@ -1,0 +1,30 @@
+{
+  "dashboard": {
+    "title": "\ud83d\udda5\ufe0f ServerLens CPU Super Dashboard",
+    "schemaVersion": 36,
+    "version": 1,
+    "refresh": "15s",
+    "panels": [
+      {
+        "type": "dashlist",
+        "title": "CPU Dashboards",
+        "id": 1,
+        "gridPos": {
+          "h": 6,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "mode": "search",
+        "dashboardFilter": "system|network|disk|log|service",
+        "tags": [
+          "cpu",
+          "system",
+          "infra",
+          "logs"
+        ]
+      }
+    ]
+  },
+  "overwrite": true
+}
