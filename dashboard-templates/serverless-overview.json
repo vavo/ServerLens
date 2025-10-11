@@ -1,0 +1,27 @@
+{
+  "title": "Serverless Workload Overview",
+  "refresh": "15s",
+  "schemaVersion": 36,
+  "panels": [
+    {
+      "title": "Container Start Rate",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(container_start_count[1m])" }]
+    },
+    {
+      "title": "Function Duration (ms)",
+      "type": "timeseries",
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(function_exec_duration_ms_bucket[5m])) by (le))" }]
+    },
+    {
+      "title": "Memory Usage by Container (MB)",
+      "type": "timeseries",
+      "targets": [{ "expr": "container_memory_usage_bytes / 1024 / 1024" }]
+    },
+    {
+      "title": "Dead Containers",
+      "type": "stat",
+      "targets": [{ "expr": "count(dead_container_count)" }]
+    }
+  ]
+}
