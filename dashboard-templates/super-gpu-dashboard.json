@@ -1,0 +1,30 @@
+{
+  "dashboard": {
+    "title": "\ud83d\ude80 ServerLens GPU Super Dashboard",
+    "schemaVersion": 36,
+    "version": 1,
+    "refresh": "15s",
+    "panels": [
+      {
+        "type": "dashlist",
+        "title": "GPU Dashboards",
+        "id": 1,
+        "gridPos": {
+          "h": 6,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "mode": "search",
+        "dashboardFilter": "gpu|ml|llm|cluster",
+        "tags": [
+          "gpu",
+          "ml",
+          "training",
+          "llm"
+        ]
+      }
+    ]
+  },
+  "overwrite": true
+}
