@@ -1,0 +1,27 @@
+{
+  "title": "GPU Monitoring",
+  "refresh": "10s",
+  "schemaVersion": 36,
+  "panels": [
+    {
+      "title": "GPU Utilization (%)",
+      "type": "timeseries",
+      "targets": [{ "expr": "nvidia_smi_utilization_gpu" }]
+    },
+    {
+      "title": "GPU Memory Usage (%)",
+      "type": "timeseries",
+      "targets": [{ "expr": "(nvidia_smi_memory_used_bytes / nvidia_smi_memory_total_bytes) * 100" }]
+    },
+    {
+      "title": "GPU Temperature (°C)",
+      "type": "timeseries",
+      "targets": [{ "expr": "nvidia_smi_temperature_gpu" }]
+    },
+    {
+      "title": "Power Draw (Watts)",
+      "type": "timeseries",
+      "targets": [{ "expr": "nvidia_smi_power_draw_watts" }]
+    }
+  ]
+}
