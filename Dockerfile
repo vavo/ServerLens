@@ -42,13 +42,12 @@ RUN mkdir -p /var/lib/grafana/dashboards \
              /etc/grafana/provisioning/dashboards
 
 # Copy Grafana provisioning configs and dashboards
-COPY provisioning/dashboards/serverlens-provisioning.yaml /etc/grafana/provisioning/dashboards/serverlens.yaml
-COPY dashboard-templates/ /var/lib/grafana/dashboards/
+RUN cp -r /opt/serverlens/dashboard-templates/* /var/lib/grafana/dashboards/
+RUN cp /opt/serverlens/provisioning/dashboards/serverlens-provisioning.yaml /etc/grafana/provisioning/dashboards/serverlens.yaml
 
 # Expose Grafana + Loki + Promtail ports
 EXPOSE 3000 3100 9090 9080
 
 # Start Grafana directly
 CMD ["/usr/sbin/grafana-server", \
-     "--homepath=/usr/share/grafana", \
-     "--config=/etc/grafana/grafana.ini"]
+     "--homepath=/usr/share/grafana"]
