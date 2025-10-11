@@ -1,28 +1,46 @@
 {
   "dashboard": {
-    "title": "\ud83d\ude80 ServerLens GPU Super Dashboard",
+    "title": "ServerLens GPU Super Dashboard",
     "schemaVersion": 36,
     "version": 1,
-    "refresh": "15s",
+    "refresh": "30s",
+    "time": { "from": "now-6h", "to": "now" },
+    "timezone": "browser",
     "panels": [
       {
-        "type": "dashlist",
-        "title": "GPU Dashboards",
         "id": 1,
-        "gridPos": {
-          "h": 6,
-          "w": 24,
-          "x": 0,
-          "y": 0
-        },
-        "mode": "search",
-        "dashboardFilter": "gpu|ml|llm|cluster",
-        "tags": [
-          "gpu",
-          "ml",
-          "training",
-          "llm"
-        ]
+        "type": "graph",
+        "title": "GPU Memory Usage",
+        "gridPos": { "x": 0, "y": 0, "w": 12, "h": 6 },
+        "targets": [{ "expr": "nvidia_smi_memory_used_bytes", "format": "time_series" }]
+      },
+      {
+        "id": 2,
+        "type": "graph",
+        "title": "GPU Utilization",
+        "gridPos": { "x": 12, "y": 0, "w": 12, "h": 6 },
+        "targets": [{ "expr": "nvidia_smi_utilization_gpu", "format": "time_series" }]
+      },
+      {
+        "id": 3,
+        "type": "graph",
+        "title": "Training Jobs Per Node",
+        "gridPos": { "x": 0, "y": 6, "w": 12, "h": 6 },
+        "targets": [{ "expr": "count_over_time(training_jobs_total[5m])", "format": "time_series" }]
+      },
+      {
+        "id": 4,
+        "type": "stat",
+        "title": "LLM Inference Requests (Last 5m)",
+        "gridPos": { "x": 12, "y": 6, "w": 12, "h": 6 },
+        "targets": [{ "expr": "sum(rate(llm_inference_requests_total[5m]))", "format": "time_series" }]
+      },
+      {
+        "id": 5,
+        "type": "table",
+        "title": "Cluster Node Overview",
+        "gridPos": { "x": 0, "y": 12, "w": 24, "h": 7 },
+        "targets": [{ "expr": "up", "format": "table" }]
       }
     ]
   },
