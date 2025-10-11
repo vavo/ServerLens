@@ -1,0 +1,43 @@
+{
+  "dashboard": {
+    "title": "Disk IOPS",
+    "refresh": "10s",
+    "schemaVersion": 36,
+    "version": 1,
+    "panels": [
+      {
+        "id": 1,
+        "title": "Disk Read Bytes",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "rate(node_disk_read_bytes_total[1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+      },
+      {
+        "id": 2,
+        "title": "Disk Write Bytes",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "rate(node_disk_written_bytes_total[1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 }
+      },
+      {
+        "id": 3,
+        "title": "Disk Read Ops",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "rate(node_disk_reads_completed_total[1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 }
+      },
+      {
+        "id": 4,
+        "title": "Disk Write Ops",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "rate(node_disk_writes_completed_total[1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 }
+      }
+    ]
+  },
+  "overwrite": true
+}
