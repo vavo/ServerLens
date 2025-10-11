@@ -1,0 +1,43 @@
+{
+  "dashboard": {
+    "title": "Log Volume",
+    "refresh": "10s",
+    "schemaVersion": 36,
+    "version": 1,
+    "panels": [
+      {
+        "id": 1,
+        "title": "Log Volume by File",
+        "type": "timeseries",
+        "datasource": { "type": "loki", "uid": "loki" },
+        "targets": [{ "expr": "count_over_time({job=\"varlogs\"}[5m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+      },
+      {
+        "id": 2,
+        "title": "Errors per Minute",
+        "type": "timeseries",
+        "datasource": { "type": "loki", "uid": "loki" },
+        "targets": [{ "expr": "rate({job=\"varlogs\"} |= \"error\" [1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 }
+      },
+      {
+        "id": 3,
+        "title": "Warnings per Minute",
+        "type": "timeseries",
+        "datasource": { "type": "loki", "uid": "loki" },
+        "targets": [{ "expr": "rate({job=\"varlogs\"} |= \"warning\" [1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 }
+      },
+      {
+        "id": 4,
+        "title": "High Volume Files",
+        "type": "timeseries",
+        "datasource": { "type": "loki", "uid": "loki" },
+        "targets": [{ "expr": "topk(5, count_over_time({job=\"varlogs\"}[5m]))", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 }
+      }
+    ]
+  },
+  "overwrite": true
+}
