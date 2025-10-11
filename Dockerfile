@@ -41,7 +41,7 @@ RUN mkdir -p /var/lib/grafana/dashboards \
              /etc/grafana/provisioning/dashboards
 
 # Copy Grafana provisioning configs and dashboards
-COPY serverlens-provisioning.yaml /etc/grafana/provisioning/dashboards/serverlens.yaml
+COPY provisioning/dashboards/serverlens-provisioning.yaml /etc/grafana/provisioning/dashboards/serverlens.yaml
 COPY dashboard-templates/ /var/lib/grafana/dashboards/
 
 # Expose Grafana + Loki + Promtail ports
