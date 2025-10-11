@@ -1,0 +1,43 @@
+{
+  "dashboard": {
+    "title": "Network Traffic",
+    "refresh": "10s",
+    "schemaVersion": 36,
+    "version": 1,
+    "panels": [
+      {
+        "id": 1,
+        "title": "Network In (Bytes/s)",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "rate(node_network_receive_bytes_total[1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+      },
+      {
+        "id": 2,
+        "title": "Network Out (Bytes/s)",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "rate(node_network_transmit_bytes_total[1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 }
+      },
+      {
+        "id": 3,
+        "title": "Packets Dropped In",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "rate(node_network_dropped_receive_total[1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 }
+      },
+      {
+        "id": 4,
+        "title": "Packets Dropped Out",
+        "type": "timeseries",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "targets": [{ "expr": "rate(node_network_dropped_transmit_total[1m])", "refId": "A" }],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 }
+      }
+    ]
+  },
+  "overwrite": true
+}
