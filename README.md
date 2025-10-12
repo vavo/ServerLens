@@ -65,7 +65,7 @@ docker-compose up -d
 
 ## Other Installation Options
 
-- [install-serverlens.sh](install-serverlens.sh) — for manual installs on local or remote Linux VMs
+- [install.sh](install.sh) — for manual installs on local or remote Linux VMs
   Replace yourdomain.com with your real domain in both certbot and MOTD lines.
 
 
